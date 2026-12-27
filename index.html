@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob:;worker-src blob:;style-src 'self';img-src 'self' blob:;frame-src 'self';connect-src https://mainnet-api.4160.nodely.dev https://mainnet-idx.4160.nodely.dev https://testnet-api.4160.nodely.dev https://testnet-idx.4160.nodely.dev;base-uri 'none';form-action 'none'">
+<title>Generative art verifier · Aethera Labs</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><img src="logo.png" alt="" width="36" height="36"><span>Aethera Labs</span><button id="lang" type="button"></button></header>
+<main>
+<h1 data-t="title"></h1>
+<p class="lead" data-t="lead"></p>
+<form id="form">
+<label><span data-t="asset"></span><input id="asset" inputmode="numeric" autocomplete="off" placeholder="3824837758" required></label>
+<label><span data-t="network"></span><select id="network"><option value="mainnet">MainNet</option><option value="testnet">TestNet</option></select></label>
+<button id="go" data-t="go"></button>
+</form>
+<section id="result" hidden>
+<div class="art"><canvas id="canvas" width="320" height="320"></canvas><progress id="bar" max="1" value="0"></progress></div>
+<div><p id="verdict" role="status"></p><h2 id="name"></h2><ul id="checks"></ul><dl id="facts"></dl><a id="save" hidden data-t="save"></a></div>
+</section>
+<section class="how"><h2 data-t="how"></h2><ol><li data-t="h1"></li><li data-t="h2"></li><li data-t="h3"></li></ol><p data-t="limits"></p></section>
+</main>
+<script type="module" src="src/page.js"></script>
+</body>
+</html>

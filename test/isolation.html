@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Isolation</title><pre id="o">…</pre><script type="module">
+import { render } from '../src/render.js'
+const out = [], art = (body) => `var N=8,FRAMES=2;function crear(s){${body};return{paleta:[[0,0,0],[255,255,255]],rasgos:{r:JSON.stringify(R)},indices:function(){return new Uint8Array(64)}}}`
+const probe = `var R=[];['fetch','XMLHttpRequest','WebSocket','importScripts','indexedDB','caches','navigator','location','Date','setTimeout','Worker','EventSource','postMessage','crypto','performance','WebAssembly'].forEach(function(k){if(typeof globalThis[k]!=='undefined')R.push(k)});if(Math.random)R.push('random');try{(0,eval)('1');R.push('eval')}catch(e){}`
+const t = async (n, code, ms = 3000) => { try { const r = await render(code, '00'.repeat(32), undefined, ms); out.push(n + ': ' + JSON.stringify(r.traits) + ' ' + r.file.length) } catch (e) { out.push(n + ': ERROR ' + e.message) } o.textContent = out.join('\n') }
+await t('probe', art(probe)); await t('import', art(`var R=[];import('https://example.com/x.js').then(function(){},function(){})`))
+await t('loop', art('for(;;){}'), 1500); await t('huge', 'var N=99999,FRAMES=2;function crear(){return{paleta:[[0,0,0]],indices:function(){return[]}}}'); await t('syntax', 'var N=;'); await t('colour', `var N=8,FRAMES=1;function crear(){return{paleta:[[0,0,0]],indices:function(){return new Uint8Array(64).fill(9)}}}`)
+document.title = 'done'
+</script>
