@@ -8,11 +8,7 @@ No wallet, no server and no dependencies. If the website and the image host disa
 
 ## Try it
 
-```
-npx serve .
-```
-
-Or use any static web server, then open the page and type one of these MainNet pieces:
+Open **[the verifier](https://aetheralabs-es.github.io/generative-art-verifier/)** and type one of these MainNet pieces, or go straight to [Bichos #1](https://aetheralabs-es.github.io/generative-art-verifier/?asset=3824837758&lang=en).
 
 | Collection | NFT |
 |---|---|
@@ -20,6 +16,8 @@ Or use any static web server, then open the page and type one of these MainNet p
 | Herbario #1 | `3824852003` |
 | Telares #1 | `3824855902` |
 | Pixel City V2 #1 | `3824866431` |
+
+To run your own copy, serve this folder with any static web server, for example `npx serve .`.
 
 ## What it checks
 

@@ -8,11 +8,7 @@ Sin billetera, sin servidor y sin dependencias. Aunque desaparecieran la web y e
 
 ## Pruébalo
 
-```
-npx serve .
-```
-
-También sirve cualquier servidor web estático. Abre la página y escribe una de estas piezas de MainNet:
+Abre **[el comprobador](https://aetheralabs-es.github.io/generative-art-verifier/?lang=es)** y escribe una de estas piezas de MainNet, o ve directamente a [Bichos #1](https://aetheralabs-es.github.io/generative-art-verifier/?asset=3824837758&lang=es).
 
 | Colección | NFT |
 |---|---|
@@ -20,6 +16,8 @@ También sirve cualquier servidor web estático. Abre la página y escribe una d
 | Herbario #1 | `3824852003` |
 | Telares #1 | `3824855902` |
 | Pixel City V2 #1 | `3824866431` |
+
+Para usar tu propia copia, sirve esta carpeta con cualquier servidor web estático, por ejemplo `npx serve .`.
 
 ## Qué comprueba
 
