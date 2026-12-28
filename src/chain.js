@@ -8,7 +8,7 @@ const text = new TextEncoder()
 
 export const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('')
 export const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i])
-const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
+export const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 const toB64 = (b) => btoa(String.fromCharCode(...b))
 const join = (...l) => { const r = new Uint8Array(l.reduce((n, b) => n + b.length, 0)); let i = 0; for (const b of l) { r.set(b, i); i += b.length } return r }
 const uint64 = (n) => { const b = new Uint8Array(8); new DataView(b.buffer).setBigUint64(0, BigInt(n)); return b }
@@ -62,12 +62,12 @@ export async function ipfsDigest(file) {
 }
 
 // ---- Reading
-async function get(url) {
+export async function get(url) {
   const r = await fetch(url, { signal: AbortSignal.timeout(20000) })
   if (r.status === 404) throw new Error('not-found'); if (r.status === 403 || r.status === 429) throw new Error('quota'); if (!r.ok) throw new Error('network')
   return r.json()
 }
-async function gunzip(b, max = 5e6) {
+export async function gunzip(b, max = 5e6) {
   const rd = new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(), l = []; let n = 0
   for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > max) { rd.cancel(); throw new Error('code-too-large') } l.push(value) }
   return new TextDecoder('utf-8', { fatal: true }).decode(join(...l))

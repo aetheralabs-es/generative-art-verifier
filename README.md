@@ -29,7 +29,7 @@ To run your own copy, serve this folder with any static web server, for example 
 | The NFT is final | It has no manager, freeze or clawback address |
 | The image is the right one | Code + seed → GIF → IPFS fingerprint = the one in the NFT |
 
-It does not judge who the artist is, or the price. It currently recognises collections made with the contract of [AetheraMarket](https://market.aetheralabs.es/en). [FORMAT.md](FORMAT.md) describes the format, so other projects can support it or be added.
+It does not judge who the artist is, or the price. It currently recognises collections made with the contract of [AetheraMarket](https://market.aetheralabs.es/en). [FORMAT.md](FORMAT.md) describes the format, so other projects can support it or be added. [DECLARATION.md](DECLARATION.md) is a draft for contracts other than ours: how any NFT could say where its image comes from.
 
 ## Tests
 

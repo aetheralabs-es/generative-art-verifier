@@ -29,7 +29,7 @@ Para usar tu propia copia, sirve esta carpeta con cualquier servidor web estáti
 | El NFT es definitivo | No tiene direcciones de gestión, congelación ni retirada |
 | La imagen es la correcta | Código + semilla → GIF → huella IPFS = la del NFT |
 
-No valora quién es el artista ni el precio. Por ahora reconoce colecciones hechas con el contrato de [AetheraMarket](https://market.aetheralabs.es). [FORMAT.md](FORMAT.md) describe el formato (en inglés), para que otros proyectos puedan usarlo o añadirse.
+No valora quién es el artista ni el precio. Por ahora reconoce colecciones hechas con el contrato de [AetheraMarket](https://market.aetheralabs.es). [FORMAT.md](FORMAT.md) describe el formato (en inglés), para que otros proyectos puedan usarlo o añadirse. [DECLARATION.md](DECLARATION.md) es un borrador para contratos que no son nuestros: cómo podría decir cualquier NFT de dónde sale su imagen.
 
 ## Pruebas, seguridad y licencia
 
